@@ -5168,20 +5168,32 @@ function DiagnosticaPanel() {
     const safeArea = misuraSafeArea();
     const nav = Array.from(document.querySelectorAll('nav')).find(n => !n.closest('aside'));
     const navR = nav ? nav.getBoundingClientRect() : null;
+    const pillola = nav ? nav.firstElementChild : null; // la pastilla bianca arrotondata visibile
+    const pillolaR = pillola ? pillola.getBoundingClientRect() : null;
+    const pillolaCS = pillola ? getComputedStyle(pillola) : null;
+    const main = document.querySelector('main.app-scroll');
+    const mainR = main ? main.getBoundingClientRect() : null;
+    const appPage = document.querySelector('.app-page');
+    const carte = appPage ? Array.from(appPage.querySelectorAll(':scope > .app-card, :scope > div > .app-card')) : [];
+    const ultimaCard = carte.length ? carte[carte.length - 1] : null;
+    const cardR = ultimaCard ? ultimaCard.getBoundingClientRect() : null;
     setDati({
       standaloneIOS: window.navigator.standalone,
       displayModeStandalone: window.matchMedia('(display-mode: standalone)').matches,
       innerHeight: window.innerHeight,
-      outerHeight: window.outerHeight,
-      screenHeight: window.screen.height,
       docClientHeight: document.documentElement.clientHeight,
-      visualViewportHeight: window.visualViewport ? window.visualViewport.height : 'n/d',
       devicePixelRatio: window.devicePixelRatio,
       safeAreaTop: safeArea.top,
       safeAreaBottom: safeArea.bottom,
-      navBottom: navR ? Math.round(navR.bottom) : 'n/d',
-      gapNavSchermo: navR ? Math.round(window.innerHeight - navR.bottom) : 'n/d',
-      userAgent: navigator.userAgent,
+      navBoxBottom: navR ? Math.round(navR.bottom) : 'n/d',
+      navBoxTop: navR ? Math.round(navR.top) : 'n/d',
+      pillolaBottom: pillolaR ? Math.round(pillolaR.bottom) : 'n/d',
+      pillolaMarginBottom: pillolaCS ? pillolaCS.marginBottom : 'n/d',
+      spazioSottoPillola: pillolaR ? Math.round(window.innerHeight - pillolaR.bottom) : 'n/d',
+      mainBottom: mainR ? Math.round(mainR.bottom) : 'n/d',
+      ultimaCardBottom: cardR ? Math.round(cardR.bottom) : 'n/d',
+      spazioCardNav: (cardR && navR) ? Math.round(navR.top - cardR.bottom) : 'n/d',
+      userAgent: navigator.userAgent.slice(0, 60),
     });
   };
 
