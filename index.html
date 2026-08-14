@@ -1795,9 +1795,9 @@ function MobileBottomNav({ currentPage, setCurrentPage }) {
               key={item.id}
               type="button"
               onClick={() => setCurrentPage(item.id)}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 px-1 transition-colors active:bg-slate-50 ${isActive ? 'text-blue-600' : 'text-slate-400'}`}
+              className={`flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 transition-colors active:bg-slate-50 ${isActive ? 'text-blue-600' : 'text-slate-400'}`}
             >
-              <Icon className="w-[22px] h-[22px]" strokeWidth={isActive ? 2.25 : 2} />
+              <Icon className="w-5 h-5" strokeWidth={isActive ? 2.25 : 2} />
               <span className="text-[10px] font-bold">{item.label}</span>
             </button>
           );
